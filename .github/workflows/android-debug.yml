@@ -23,8 +23,9 @@ jobs:
       - name: Install Android SDK
         run: |
           set -o pipefail
-          echo "::notice::ANDROID_HOME=$ANDROID_HOME ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT; SDK contents: $(ls -la /usr/local/lib/android/sdk 2>&1 | head -c 500)"
-          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 2>&1 | tee /tmp/sdk.log || { echo "::error::SDK installation failed: $(tail -n 8 /tmp/sdk.log | tr '\n' ' ')"; exit 1; }
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | head -n 1)
+          if [ -z "$SDKMANAGER" ]; then echo "::error::Android sdkmanager was not found"; exit 1; fi
+          "$SDKMANAGER" 'platforms;android-36' 'build-tools;36.0.0' 2>&1 | tee /tmp/sdk.log || { echo "::error::SDK installation failed: $(tail -n 8 /tmp/sdk.log | tr '\n' ' ')"; exit 1; }
       - name: Build and run unit tests
         run: |
           set -o pipefail
