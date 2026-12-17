@@ -2,7 +2,7 @@
 
 ## What is included
 
-This archive contains the complete current Android Studio project: app source, Gradle wrapper, dependencies, tests, and implementation/design notes. It does not include an APK. The project is an early prototype; review the limitations in `README.md` before using it with private notes.
+This archive contains the complete current Android Studio project: app source, Gradle wrapper, dependencies, tests, and implementation/design notes. The source archive does not include an APK; successful GitHub Actions runs provide a debug APK artifact. The project is an early prototype; review the limitations in `README.md` before using it with private notes.
 
 ## Build with Android Studio
 
@@ -24,6 +24,6 @@ This archive contains the complete current Android Studio project: app source, G
 
 The app uses Google Sign-In authorization for the Drive `appDataFolder` scope. Configure a Google Cloud project, enable Google Drive API, configure the OAuth consent screen and Android OAuth client for application ID `app.nivra.notes`, and register the SHA-1 certificate fingerprint of the signing key used to install the app. A debug key and a release key have different fingerprints. Test with a dedicated account and non-sensitive notes. The connector or a file in Drive is not a substitute for configuring Android OAuth inside the app.
 
-## Why no APK is supplied
+## GitHub Actions debug APK
 
-The previous build attempts in the development workspace were terminated by the environment's out-of-memory handler during Android resource processing / Kotlin compilation. The SDK and JDK installed for that attempt were temporary and are no longer present. A later build could not start because that temporary JDK path had disappeared. There is therefore no successful build or test result to claim. Building this project on a machine with Android Studio, SDK Platform 36, JDK 17, and sufficient free memory is the next practical way to obtain an APK.
+Open a successful **Android debug APK** run in GitHub Actions and download the `Nivra-debug-apk` artifact. Extract the ZIP to get `app-debug.apk`. This build is for testing and requires Android 8.0 or later. The workflow generates its own debug signing key on each runner, so future builds may not update an installed build and each key needs its own OAuth fingerprint. Uninstalling an old build can delete local-only notes; back up or test only with disposable data. A stable release requires a securely managed signing key and additional testing.

@@ -16,7 +16,7 @@ An independent Android/Jetpack Compose notes app. It uses encrypted app-private 
 
 ## Prototype limitations — do not trust with real private notes yet
 
-This is an early prototype, not production-ready sync. It has **not** passed a successful Android build, unit-test run, emulator/device run, live Google Drive transfer, or two-device recovery test. Source inspection is not proof that the app works. Configure Google OAuth for the Android application ID `app.nivra.notes`, enable Drive API, and test using a dedicated account before relying on it.
+This is an early prototype, not production-ready sync. The debug APK and unit tests have built successfully in GitHub Actions, but the app has **not** been tested on an emulator or device, with live Google Drive transfers, or with two-device recovery. A successful build is not proof that the app works correctly. Configure Google OAuth for the Android application ID `app.nivra.notes`, enable Drive API, and test using a dedicated account before relying on it.
 
 Automatic conflict merging is not implemented. Divergent revisions are preserved as separate recovered copies for manual reconciliation. Drive deletion/replay/rollback detection, resumable uploads, attachment sync, tombstones, passphrase changes, key rotation, a Wi-Fi-only setting, sync status notifications, and a full remote changes cursor are not implemented. Background authorization may require reopening the app to reconnect; pending encrypted files remain local. The passphrase envelope must match the existing Drive account key; a mismatch halts upload rather than replacing the remote key.
 
@@ -24,6 +24,6 @@ Before the first successful upload, uninstalling the app or resetting the phone 
 
 ## Build
 
-See `BUILD_GUIDE.md` for Android Studio/JDK/SDK setup and commands. The development workspace repeatedly terminated Gradle with out-of-memory kills during Android resource processing or Kotlin compilation. Its temporary JDK and Android SDK were removed, so no APK or verified build result is included.
+See `BUILD_GUIDE.md` for Android Studio/JDK/SDK setup and commands. A debug APK is also available from successful runs of the repository’s **Android debug APK** GitHub Actions workflow. Open the run and download the `Nivra-debug-apk` artifact. CI debug signing keys may change between runs; such APKs cannot necessarily update one another and have different OAuth fingerprints.
 
 The name and application ID are provisional. Check name/trademark and Play Store availability before publication; do not use this prototype as a production release.
