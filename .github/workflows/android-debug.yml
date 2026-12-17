@@ -29,8 +29,8 @@ jobs:
       - name: Build and run unit tests
         run: |
           set -o pipefail
-          ./gradlew --no-daemon testDebugUnitTest assembleDebug --console plain 2>&1 | tee /tmp/gradle.log || {
-            grep -E '^e: |^  |^\* What went wrong:|^> |^FAILURE:|^Execution failed|^Caused by:' /tmp/gradle.log | tail -n 30 | while IFS= read -r line; do echo "::error::$line"; done
+          timeout 12m ./gradlew --no-daemon -Dorg.gradle.jvmargs='-Xmx2048m -XX:MaxMetaspaceSize=768m -Dfile.encoding=UTF-8' testDebugUnitTest assembleDebug --console plain --info 2>&1 | tee /tmp/gradle.log || {
+            tail -n 35 /tmp/gradle.log | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           }
       - name: Upload debug APK
