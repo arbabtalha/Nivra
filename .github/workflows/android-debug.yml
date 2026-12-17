@@ -20,11 +20,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Install Android SDK
-        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+        run: |
+          set -o pipefail
+          sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 2>&1 | tee /tmp/sdk.log || { echo "::error::SDK installation failed: $(tail -n 8 /tmp/sdk.log | tr '\n' ' ')"; exit 1; }
       - name: Build and run unit tests
-        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+        run: |
+          set -o pipefail
+          ./gradlew --no-daemon testDebugUnitTest assembleDebug --console plain 2>&1 | tee /tmp/gradle.log || {
+            grep -E '^e: |^  |^\* What went wrong:|^> |^FAILURE:|^Execution failed|^Caused by:' /tmp/gradle.log | tail -n 30 | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          }
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
